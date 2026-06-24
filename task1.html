@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Details</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .detail {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        .label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 5px;
+        }
+        .bonus-eligible {
+            background: linear-gradient(135deg, #00b09b 0%, #96c93d 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .bonus-not-eligible {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>👤 Employee Details</h1>
+        <div id="output"></div>
+    </div>
+
+    <script>
+        // Step 1: Gather inputs using prompt
+        let empName = prompt("Enter Employee Name:");
+        let empAge = parseInt(prompt("Enter Employee Age:"));
+        let empDept = prompt("Enter Employee Department:");
+        let empSalary = parseFloat(prompt("Enter Employee Salary:"));
+
+        // Step 2: Store details in an object
+        let employee = {
+            name: empName,
+            age: empAge,
+            department: empDept,
+            salary: empSalary
+        };
+
+        // Step 3: Print all details using ternary operator for display
+        let output = '<div class="detail"><div class="label">Employee Name</div><div class="value">' + employee.name + '</div></div>' +
+                     '<div class="detail"><div class="label">Employee Age</div><div class="value">' + employee.age + '</div></div>' +
+                     '<div class="detail"><div class="label">Department</div><div class="value">' + employee.department + '</div></div>' +
+                     '<div class="detail"><div class="label">Salary</div><div class="value">$' + employee.salary + '</div></div>';
+
+        // Step 4: Bonus eligibility check using ternary operator (NO if-else)
+        let bonusStatus = employee.salary > 30000 
+            ? '<div class="bonus-eligible">✅ Eligible for Bonus</div>'
+            : '<div class="bonus-not-eligible">❌ Not Eligible for Bonus</div>';
+
+        document.getElementById("output").innerHTML = output + bonusStatus;
+        console.log("--- Employee Details ---");
+        console.log(employee);
+    </script>
+</body>
+</html>
